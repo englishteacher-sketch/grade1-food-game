@@ -1,0 +1,771 @@
+<!-- ... existing code ... -->
+  <title>Which food we should eat more? Choose wisely! — Grade 1 Classroom Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<!-- ... existing code ... -->
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <span class="text-3xl sm:text-4xl animate-floatSlow select-none" aria-hidden="true">🥗</span>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-display text-lg sm:text-2xl md:text-[1.7rem] font-bold tracking-tight text-slate-900 leading-snug">
+                Which food we should eat more? Choose wisely!
+              </h1>
+              <span class="hidden sm:inline-block bg-emerald-100 text-emerald-800 font-display font-semibold text-xs sm:text-sm px-2.5 py-0.5 rounded-full border border-emerald-300">
+                Grade 1 Healthy Choices
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-500">
+              Tap the food we should <strong>Eat More</strong> to earn class stars!
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher, Canva/QR Modal & Sound Toggle -->
+        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+          <!-- Canva & QR Code Button -->
+          <button
+            id="canvaQrBtn"
+            type="button"
+            onclick="openCanvaQrModal()"
+            title="Canva Link & QR Code for Smart Board / iPads"
+            class="btn-3d flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-display font-bold text-xs sm:text-sm border-2 border-indigo-300 shadow-[0_3px_0_#a5b4fc] cursor-pointer"
+          >
+            <span>📱</span>
+            <span>Canva &amp; QR</span>
+          </button>
+
+          <!-- Sound Effects Toggle -->
+          <button
+            id="soundToggleBtn"
+<!-- ... existing code ... -->
+  <!-- Toast / Status Notification Banner (replaces alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== CANVA & QR CODE MODAL ==================== -->
+  <div
+    id="canvaQrModal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="canvaQrModalTitle"
+    onclick="handleModalBackdropClick(event)"
+  >
+    <div class="bg-white rounded-3xl border-4 border-indigo-200 shadow-2xl w-full max-w-3xl p-5 sm:p-7 space-y-5 my-auto animate-popIn">
+      <div class="flex items-start justify-between gap-3 border-b-2 border-slate-100 pb-3">
+        <div>
+          <h2 id="canvaQrModalTitle" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 flex items-center gap-2">
+            <span>📲</span>
+            <span>Canva &amp; QR Code for Smart Board / iPads</span>
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-0.5">
+            Share a scannable QR code or link so students can play on iPads or your classroom smart board.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCanvaQrModal()"
+          aria-label="Close modal"
+          class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold px-3.5 py-2 rounded-2xl border-2 border-slate-300 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+        <!-- Left: Live QR Code & Shareable Link -->
+        <div class="md:col-span-5 bg-indigo-50/70 border-2 border-indigo-200 rounded-3xl p-4 flex flex-col items-center text-center space-y-3">
+          <label for="gameShareUrlInput" class="w-full text-left text-xs font-extrabold uppercase tracking-wider text-indigo-900">
+            Hosted Game Link (URL)
+          </label>
+          <input
+            id="gameShareUrlInput"
+            type="url"
+            placeholder="https://your-hosted-game-link.example"
+            oninput="renderQrCodeForUrl(this.value)"
+            class="w-full rounded-xl border-2 border-indigo-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:border-indigo-500 focus:outline-none"
+          />
+
+          <div class="bg-white p-3 rounded-2xl border-2 border-indigo-200 shadow-xs flex items-center justify-center min-h-[196px] min-w-[196px]">
+            <div id="qrCodeCanvasContainer" class="flex items-center justify-center"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2 w-full">
+            <button
+              type="button"
+              onclick="copyGameLink()"
+              class="btn-3d flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-display font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-indigo-700 shadow-[0_3px_0_#4338ca] cursor-pointer"
+            >
+              📋 Copy Link
+            </button>
+            <button
+              type="button"
+              onclick="downloadQrPng()"
+              class="btn-3d flex-1 bg-emerald-500 hover:bg-emerald-400 text-white font-display font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-emerald-600 shadow-[0_3px_0_#059669] cursor-pointer"
+            >
+              ⬇️ Save QR PNG
+            </button>
+          </div>
+          <p class="text-[11px] font-semibold text-indigo-800">
+            Tip: If opened from a local file (<code class="font-mono">file://</code>), host it first so iPads can scan &amp; open the link over Wi-Fi.
+          </p>
+        </div>
+
+        <!-- Right: Step-by-Step Canva Instructions -->
+        <div class="md:col-span-7 space-y-3 text-sm text-slate-700">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 space-y-1.5">
+            <h3 class="font-display font-bold text-base text-amber-950">1. Host This HTML File Online</h3>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              Save this single <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-mono text-xs">index.html</code> file and upload it to a free static host such as <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong>, or <strong>Vercel</strong>. Paste your live <code class="font-mono text-xs">https://</code> link in the box on the left to generate a crisp QR code.
+            </p>
+          </div>
+
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 space-y-1.5">
+            <h3 class="font-display font-bold text-base text-sky-950">2. Add to Canva for Smart Board &amp; iPads</h3>
+            <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1 leading-relaxed">
+              <li><strong>QR Code on Canva Slide:</strong> Click <em>Save QR PNG</em>, drag the QR image onto your Canva slide, and have students scan it with their iPads to play in Safari/Chrome.</li>
+              <li><strong>Clickable Link / Embed in Canva:</strong> Add a button or text in Canva and link it to your hosted game URL—or open the hosted URL directly in a browser window on your classroom smart board.</li>
+            </ul>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 space-y-1">
+            <h3 class="font-display font-bold text-base text-emerald-950">3. Keep Custom Pictures Synced</h3>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              Custom edits save in each device&apos;s browser (<code class="font-mono text-xs">localStorage</code>). Use <strong>Edit Mode &rarr; Export JSON / Import JSON</strong> to share a custom round pack across devices.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+<!-- ... existing code ... -->
+        <!-- Question Prompt Banner -->
+        <div class="text-center flex-1 px-2">
+          <p id="playPromptText" class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
+            Which food we should eat more? Choose wisely!
+          </p>
+        </div>
+<!-- ... existing code ... -->
+        <!-- CARD 1: THIS -->
+        <button
+          id="cardThis"
+          type="button"
+          onclick="selectChoice('this')"
+          class="choice-card relative group bg-white rounded-[2rem] border-4 border-sky-300 hover:border-sky-500 shadow-[0_10px_0_#bae6fd] hover:shadow-[0_12px_0_#7dd3fc] p-5 sm:p-7 flex flex-col items-center justify-between text-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-sky-300 min-h-[340px] sm:min-h-[430px] md:min-h-[470px]"
+        >
+          <!-- Badge -->
+          <div class="w-full flex items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 font-display font-bold text-lg sm:text-xl px-4 py-1 rounded-full border-2 border-sky-300">
+              <span>🅰️</span>
+              <span>THIS</span>
+            </span>
+            <span id="voteBadgeThis" class="hidden font-display font-bold text-xs sm:text-base px-3 py-1 rounded-full shadow">
+              Eat More! +1 ⭐
+            </span>
+          </div>
+<!-- ... existing code ... -->
+        <!-- CARD 2: THAT -->
+        <button
+          id="cardThat"
+          type="button"
+          onclick="selectChoice('that')"
+          class="choice-card relative group bg-white rounded-[2rem] border-4 border-orange-300 hover:border-orange-500 shadow-[0_10px_0_#fed7aa] hover:shadow-[0_12px_0_#fdba74] p-5 sm:p-7 flex flex-col items-center justify-between text-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-orange-300 min-h-[340px] sm:min-h-[430px] md:min-h-[470px]"
+        >
+          <!-- Badge -->
+          <div class="w-full flex items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 bg-orange-100 text-orange-800 font-display font-bold text-lg sm:text-xl px-4 py-1 rounded-full border-2 border-orange-300">
+              <span>🅱️</span>
+              <span>THAT</span>
+            </span>
+            <span id="voteBadgeThat" class="hidden font-display font-bold text-xs sm:text-base px-3 py-1 rounded-full shadow">
+              Eat More! +1 ⭐
+            </span>
+          </div>
+<!-- ... existing code ... -->
+              <!-- THIS Builder -->
+              <div class="bg-sky-50/70 border-2 border-sky-200 rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display font-bold text-lg text-sky-900">🅰️ THIS Choice</span>
+                  <button
+                    type="button"
+                    onclick="clearSideVisual('this')"
+                    class="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
+                  >
+                    Clear Pic
+                  </button>
+                </div>
+
+                <!-- Correct Answer ("Eat More") Toggle for THIS -->
+                <button
+                  id="correctToggleThis"
+                  type="button"
+                  aria-pressed="true"
+                  onclick="setCorrectSide('this')"
+                  class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm border-2 transition cursor-pointer bg-emerald-500 text-white border-emerald-600 shadow-[0_3px_0_#059669]"
+                >
+                  <span>✅</span>
+                  <span>Eat More (Correct Answer)</span>
+                </button>
+<!-- ... existing code ... -->
+              <!-- THAT Builder -->
+              <div class="bg-orange-50/70 border-2 border-orange-200 rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display font-bold text-lg text-orange-900">🅱️ THAT Choice</span>
+                  <button
+                    type="button"
+                    onclick="clearSideVisual('that')"
+                    class="text-xs font-bold text-rose-600 hover:underline cursor-pointer"
+                  >
+                    Clear Pic
+                  </button>
+                </div>
+
+                <!-- Correct Answer ("Eat More") Toggle for THAT -->
+                <button
+                  id="correctToggleThat"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="setCorrectSide('that')"
+                  class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm border-2 transition cursor-pointer bg-white text-slate-600 border-slate-300 hover:bg-amber-50"
+                >
+                  <span>⚪</span>
+                  <span>Eat Less (Set as Eat More)</span>
+                </button>
+<!-- ... existing code ... -->
+    // =========================================================================
+    // 1. CONSTANTS & DEFAULT 12-ROUND GRADE 1 HEALTHY FOOD SET
+    // =========================================================================
+    const STORAGE_KEYS = {
+      ROUNDS: 'g1_this_or_that_food_rounds_v1',
+      STARS: 'g1_this_or_that_stars_v1',
+      SOUND: 'g1_this_or_that_sound_v1',
+      SHARE_URL: 'g1_this_or_that_share_url_v1',
+    };
+
+    const DEFAULT_TITLE = 'Which food we should eat more? Choose wisely!';
+
+    // Kid-friendly classroom sticker emojis for quick fallback or rapid round creation
+    const CLASSROOM_EMOJIS = [
+      '🍎', '🍉', '🐟', '🥦', '🥕', '🥚',
+      '🍊', '💧', '🥛', '🥔', '🌽', '🥗',
+      '🧁', '🍔', '🍟', '🍕', '🍨', '🥤',
+      '🍬', '🛍️', '🍗', '🌭', '🥞', '🍩',
+      '⭐', '🌟', '👍', '❤️', '🌈', '🎉'
+    ];
+
+    const HEALTHY_FOODS = [
+      { label: 'Apples', emoji: '🍎' },
+      { label: 'Watermelon', emoji: '🍉' },
+      { label: 'Fish', emoji: '🐟' },
+      { label: 'Broccoli', emoji: '🥦' },
+      { label: 'Carrots', emoji: '🥕' },
+      { label: 'Eggs', emoji: '🥚' },
+      { label: 'Orange', emoji: '🍊' },
+      { label: 'Water', emoji: '💧' },
+      { label: 'Milk', emoji: '🥛' },
+      { label: 'Potato', emoji: '🥔' },
+      { label: 'Corn', emoji: '🌽' },
+      // 12th healthy item pairs with Pancakes so all 12 unhealthy items appear in 12 rounds
+      { label: 'Broccoli', emoji: '🥦' },
+    ];
+
+    const UNHEALTHY_FOODS = [
+      { label: 'Cupcakes', emoji: '🧁' },
+      { label: 'Burgers', emoji: '🍔' },
+      { label: 'Fries', emoji: '🍟' },
+      { label: 'Pizza', emoji: '🍕' },
+      { label: 'Ice Cream', emoji: '🍨' },
+      { label: 'Soda', emoji: '🥤' },
+      { label: 'Candy', emoji: '🍬' },
+      { label: 'Chips', emoji: '🛍️' },
+      { label: 'Fried Chicken', emoji: '🍗' },
+      { label: 'Hot Dog', emoji: '🌭' },
+      { label: 'Pizza', emoji: '🍕' },
+      { label: 'Pancakes', emoji: '🥞' },
+    ];
+
+    /**
+     * Builds the 12-round default set mixing one healthy food ("Eat More", isCorrect: true)
+     * with one unhealthy food ("Eat Less", isCorrect: false), placing the healthy food
+     * on either THIS or THAT per round.
+     */
+    function buildDefaultHealthyRounds() {
+      // Deterministic alternating/varied placement so both THIS and THAT get healthy options right away
+      const healthyOnThisPattern = [
+        true, false, true, false, true, false,
+        false, true, true, false, true, false,
+      ];
+
+      return HEALTHY_FOODS.map((healthy, idx) => {
+        const unhealthy = UNHEALTHY_FOODS[idx];
+        const healthyCard = {
+          label: healthy.label,
+          type: 'emoji',
+          value: healthy.emoji,
+          isCorrect: true,
+        };
+        const unhealthyCard = {
+          label: unhealthy.label,
+          type: 'emoji',
+          value: unhealthy.emoji,
+          isCorrect: false,
+        };
+
+        const putHealthyOnThis = healthyOnThisPattern[idx];
+        return {
+          id: `round-food-${idx + 1}`,
+          prompt: DEFAULT_TITLE,
+          thisItem: putHealthyOnThis ? healthyCard : unhealthyCard,
+          thatItem: putHealthyOnThis ? unhealthyCard : healthyCard,
+        };
+      });
+    }
+
+    const DEFAULT_ROUNDS = buildDefaultHealthyRounds();
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    let state = {
+      mode: 'play', // 'play' | 'edit'
+      rounds: [],
+      currentIndex: 0,
+      stars: 0,
+      soundEnabled: true,
+      // Draft state for the Edit Mode form
+      draftCorrectSide: 'this', // 'this' | 'that'
+      draftVisual: {
+        this: { type: 'emoji', value: '🍎' },
+        that: { type: 'emoji', value: '🧁' },
+      },
+    };
+// ... existing code ...
+    /**
+     * Plays a cheerful chime when a student/class picks the "Eat More" healthy food,
+     * or a gentle low nudge when picking an "Eat Less" food.
+     */
+    function playChoiceChime(side, isCorrect = true) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        if (isCorrect) {
+          const notes = side === 'this' ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 739.99, 880.0, 1174.66];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+
+            gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.065 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.065 + 0.25);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.065);
+            osc.stop(now + idx * 0.065 + 0.27);
+          });
+        } else {
+          // Gentle two-note nudge (not harsh)
+          const nudgeNotes = [392.0, 349.23];
+          nudgeNotes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+
+            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.1, now + idx * 0.11 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.11 + 0.2);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.22);
+          });
+        }
+      } catch (err) {
+        console.warn('Web Audio chime skipped:', err);
+      }
+    }
+// ... existing code ...
+      const round = state.rounds[state.currentIndex];
+      roundCounter.textContent = `${state.currentIndex + 1} of ${state.rounds.length}`;
+      promptText.textContent = round.prompt && round.prompt.trim()
+        ? round.prompt.trim()
+        : DEFAULT_TITLE;
+
+      // Populate quick round selector dropdown
+// ... existing code ...
+    function clearSelectionHighlights() {
+      const cardThis = document.getElementById('cardThis');
+      const cardThat = document.getElementById('cardThat');
+      const badgeThis = document.getElementById('voteBadgeThis');
+      const badgeThat = document.getElementById('voteBadgeThat');
+
+      badgeThis.className = 'hidden font-display font-bold text-xs sm:text-base px-3 py-1 rounded-full shadow';
+      badgeThat.className = 'hidden font-display font-bold text-xs sm:text-base px-3 py-1 rounded-full shadow';
+
+      cardThis.classList.remove(
+        'ring-8', 'ring-emerald-300', 'ring-amber-300', 'ring-sky-300',
+        'bg-emerald-50/60', 'bg-amber-50/60', 'bg-sky-50/50'
+      );
+      cardThat.classList.remove(
+        'ring-8', 'ring-emerald-300', 'ring-amber-300', 'ring-orange-300',
+        'bg-emerald-50/60', 'bg-amber-50/60', 'bg-orange-50/50'
+      );
+    }
+
+    /**
+     * Handles tapping THIS or THAT on a smart board, iPad, or mouse.
+     * Awards +1 star and celebratory feedback for "Eat More" (isCorrect === true),
+     * or gentle encouraging feedback ("Eat Less! Try again!") for unhealthy choices.
+     */
+    function selectChoice(side) {
+      if (!state.rounds.length) return;
+      const round = state.rounds[state.currentIndex];
+      const chosenItem = side === 'this' ? round.thisItem : round.thatItem;
+      const otherSide = side === 'this' ? 'that' : 'this';
+      const chosenLabel = chosenItem.label || (side === 'this' ? 'This' : 'That');
+      const isCorrect = Boolean(chosenItem.isCorrect);
+
+      clearSelectionHighlights();
+
+      const chosenCard = document.getElementById(side === 'this' ? 'cardThis' : 'cardThat');
+      const chosenBadge = document.getElementById(side === 'this' ? 'voteBadgeThis' : 'voteBadgeThat');
+
+      if (isCorrect) {
+        playChoiceChime(side, true);
+        chosenCard.classList.add('ring-8', 'ring-emerald-300', 'bg-emerald-50/60');
+        chosenBadge.textContent = 'Eat More! Healthy Choice! +1 ⭐';
+        chosenBadge.className = 'font-display font-bold text-xs sm:text-base px-3 py-1 rounded-full shadow bg-emerald-500 text-white';
+        adjustStars(1);
+        spawnFloatingStar(side, '⭐');
+        showToast(`🥗 "${chosenLabel}" — Eat More! Healthy Choice! +1 ⭐`, 'success');
+      } else {
+        playChoiceChime(side, false);
+        chosenCard.classList.add('ring-8', 'ring-amber-300', 'bg-amber-50/60');
+        chosenBadge.textContent = 'Eat Less! Try again!';
+        chosenBadge.className = 'font-display font-bold text-xs sm:text-base px-3 py-1 rounded-full shadow bg-amber-400 text-slate-900';
+
+        // Gently highlight the "Eat More" card as a helpful visual clue for Grade 1 learners
+        const correctCard = document.getElementById(otherSide === 'this' ? 'cardThis' : 'cardThat');
+        const correctBadge = document.getElementById(otherSide === 'this' ? 'voteBadgeThis' : 'voteBadgeThat');
+        correctCard.classList.add('ring-4', 'ring-emerald-300');
+        correctBadge.textContent = 'Tap to Eat More! 🌱';
+        correctBadge.className = 'font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-full shadow bg-emerald-100 text-emerald-900 border border-emerald-400';
+
+        spawnFloatingStar(side, '🌱');
+        showToast(`💛 "${chosenLabel}" is an Eat Less food — try picking the Eat More food!`, 'warning');
+      }
+    }
+
+    /**
+     * Spawns a quick animated icon burst over the tapped card.
+     */
+    function spawnFloatingStar(side, symbol = '⭐') {
+      const card = document.getElementById(side === 'this' ? 'cardThis' : 'cardThat');
+      const star = document.createElement('div');
+      star.textContent = symbol;
+      star.className = 'star-burst pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl sm:text-7xl z-20';
+      card.appendChild(star);
+      setTimeout(() => star.remove(), 800);
+    }
+// ... existing code ...
+    function setPromptPreset(text) {
+      document.getElementById('inputPrompt').value = text;
+    }
+
+    /**
+     * Sets which side ("this" or "that") is marked as the correct "Eat More" answer.
+     */
+    function setCorrectSide(side) {
+      state.draftCorrectSide = side === 'that' ? 'that' : 'this';
+      updateCorrectSideButtonsUI();
+    }
+
+    function updateCorrectSideButtonsUI() {
+      const btnThis = document.getElementById('correctToggleThis');
+      const btnThat = document.getElementById('correctToggleThat');
+      const isThisCorrect = state.draftCorrectSide === 'this';
+
+      btnThis.setAttribute('aria-pressed', String(isThisCorrect));
+      btnThat.setAttribute('aria-pressed', String(!isThisCorrect));
+
+      if (isThisCorrect) {
+        btnThis.className = 'w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm border-2 transition cursor-pointer bg-emerald-500 text-white border-emerald-600 shadow-[0_3px_0_#059669]';
+        btnThis.innerHTML = '<span>✅</span><span>Eat More (Correct Answer)</span>';
+
+        btnThat.className = 'w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm border-2 transition cursor-pointer bg-white text-slate-600 border-slate-300 hover:bg-amber-50';
+        btnThat.innerHTML = '<span>⚪</span><span>Eat Less (Set as Eat More)</span>';
+      } else {
+        btnThat.className = 'w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm border-2 transition cursor-pointer bg-emerald-500 text-white border-emerald-600 shadow-[0_3px_0_#059669]';
+        btnThat.innerHTML = '<span>✅</span><span>Eat More (Correct Answer)</span>';
+
+        btnThis.className = 'w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-display font-bold text-xs sm:text-sm border-2 transition cursor-pointer bg-white text-slate-600 border-slate-300 hover:bg-amber-50';
+        btnThis.innerHTML = '<span>⚪</span><span>Eat Less (Set as Eat More)</span>';
+      }
+    }
+// ... existing code ...
+    function startNewRound() {
+      document.getElementById('editingRoundId').value = '';
+      document.getElementById('editorFormTitle').textContent = '✨ Create a New Round';
+      document.getElementById('saveRoundBtnLabel').textContent = 'Save New Round';
+      document.getElementById('inputPrompt').value = DEFAULT_TITLE;
+      document.getElementById('labelThisInput').value = '';
+      document.getElementById('labelThatInput').value = '';
+      document.getElementById('urlThisInput').value = '';
+      document.getElementById('urlThatInput').value = '';
+
+      state.draftCorrectSide = 'this';
+      updateCorrectSideButtonsUI();
+
+      state.draftVisual = {
+        this: { type: 'emoji', value: '🍎' },
+        that: { type: 'emoji', value: '🧁' },
+      };
+      updateLiveSidePreview('this');
+      updateLiveSidePreview('that');
+      document.getElementById('labelThisInput').focus();
+    }
+
+    /**
+     * Loads an existing round into the form for editing.
+     */
+    function editRoundById(roundId) {
+      const round = state.rounds.find((r) => r.id === roundId);
+      if (!round) return;
+
+      document.getElementById('editingRoundId').value = round.id;
+      document.getElementById('editorFormTitle').textContent = '✏️ Edit Round';
+      document.getElementById('saveRoundBtnLabel').textContent = 'Update Round';
+      document.getElementById('inputPrompt').value = round.prompt || DEFAULT_TITLE;
+      document.getElementById('labelThisInput').value = round.thisItem.label || '';
+      document.getElementById('labelThatInput').value = round.thatItem.label || '';
+
+      state.draftCorrectSide = round.thatItem && round.thatItem.isCorrect ? 'that' : 'this';
+      updateCorrectSideButtonsUI();
+
+      state.draftVisual.this = {
+        type: round.thisItem.type || 'emoji',
+        value: round.thisItem.value || '🌟',
+      };
+      state.draftVisual.that = {
+        type: round.thatItem.type || 'emoji',
+        value: round.thatItem.value || '🎈',
+      };
+// ... existing code ...
+      const roundObj = {
+        id: existingId || generateId(),
+        prompt: prompt || DEFAULT_TITLE,
+        thisItem: {
+          label: labelThis,
+          type: state.draftVisual.this.type || 'emoji',
+          value: state.draftVisual.this.value || '🌟',
+          isCorrect: state.draftCorrectSide === 'this',
+        },
+        thatItem: {
+          label: labelThat,
+          type: state.draftVisual.that.type || 'emoji',
+          value: state.draftVisual.that.value || '🎈',
+          isCorrect: state.draftCorrectSide === 'that',
+        },
+      };
+// ... existing code ...
+              <div class="grid grid-cols-2 gap-2">
+                <div class="bg-white border ${round.thisItem.isCorrect ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-sky-200'} rounded-xl p-2 flex items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-10 h-10 flex items-center justify-center shrink-0">${thumbThis}</div>
+                    <span class="font-display font-bold text-sm text-slate-800 truncate">${escapeHtml(round.thisItem.label)}</span>
+                  </div>
+                  ${round.thisItem.isCorrect ? '<span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-md shrink-0">Eat More</span>' : ''}
+                </div>
+                <div class="bg-white border ${round.thatItem.isCorrect ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-orange-200'} rounded-xl p-2 flex items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-10 h-10 flex items-center justify-center shrink-0">${thumbThat}</div>
+                    <span class="font-display font-bold text-sm text-slate-800 truncate">${escapeHtml(round.thatItem.label)}</span>
+                  </div>
+                  ${round.thatItem.isCorrect ? '<span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-md shrink-0">Eat More</span>' : ''}
+                </div>
+              </div>
+// ... existing code ...
+          // Sanitize & normalize imported rounds (ensure one side has isCorrect boolean)
+          const sanitized = incomingRounds
+            .filter((r) => r && r.thisItem && r.thatItem)
+            .map((r) => {
+              const thisCorrect = Boolean(r.thisItem.isCorrect);
+              const thatCorrect = Boolean(r.thatItem.isCorrect);
+              const finalThisCorrect = thisCorrect || !thatCorrect;
+              return {
+                id: typeof r.id === 'string' && r.id ? r.id : generateId(),
+                prompt: typeof r.prompt === 'string' && r.prompt.trim() ? r.prompt.trim() : DEFAULT_TITLE,
+                thisItem: {
+                  label: String(r.thisItem.label || 'This').trim() || 'This',
+                  type: r.thisItem.type === 'image' ? 'image' : 'emoji',
+                  value: String(r.thisItem.value || '🌟'),
+                  isCorrect: finalThisCorrect,
+                },
+                thatItem: {
+                  label: String(r.thatItem.label || 'That').trim() || 'That',
+                  type: r.thatItem.type === 'image' ? 'image' : 'emoji',
+                  value: String(r.thatItem.value || '🎈'),
+                  isCorrect: !finalThisCorrect,
+                },
+              };
+            });
+// ... existing code ...
+    // =========================================================================
+    // 7B. CANVA & QR CODE MODAL LOGIC
+    // =========================================================================
+    let qrCodeInstance = null;
+
+    function getInitialShareUrl() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.SHARE_URL);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (err) {
+        console.warn('Could not read saved share URL:', err);
+      }
+      const loc = window.location && window.location.href ? window.location.href : '';
+      if (loc.startsWith('http://') || loc.startsWith('https://')) {
+        return loc;
+      }
+      return 'https://your-classroom-game.example/this-or-that.html';
+    }
+
+    function openCanvaQrModal() {
+      try {
+        const modal = document.getElementById('canvaQrModal');
+        const input = document.getElementById('gameShareUrlInput');
+        if (!modal) return;
+        if (input) {
+          input.value = getInitialShareUrl();
+        }
+        modal.classList.remove('hidden');
+        renderQrCodeForUrl(input ? input.value : getInitialShareUrl());
+      } catch (err) {
+        console.error('Failed to open Canva & QR modal:', err);
+      }
+    }
+
+    function closeCanvaQrModal() {
+      try {
+        const modal = document.getElementById('canvaQrModal');
+        if (modal) {
+          modal.classList.add('hidden');
+        }
+      } catch (err) {
+        console.error('Failed to close Canva & QR modal:', err);
+      }
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event && event.target && event.target.id === 'canvaQrModal') {
+        closeCanvaQrModal();
+      }
+    }
+
+    function renderQrCodeForUrl(rawUrl) {
+      const url = (rawUrl || '').trim() || 'https://your-classroom-game.example/this-or-that.html';
+      try {
+        localStorage.setItem(STORAGE_KEYS.SHARE_URL, url);
+      } catch (err) {
+        console.warn('Could not save share URL:', err);
+      }
+
+      const container = document.getElementById('qrCodeCanvasContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      qrCodeInstance = null;
+
+      try {
+        if (typeof window.QRCode === 'function') {
+          qrCodeInstance = new window.QRCode(container, {
+            text: url,
+            width: 176,
+            height: 176,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 1,
+          });
+        } else {
+          renderFallbackQrNotice(container, url);
+        }
+      } catch (err) {
+        console.warn('QR generation error:', err);
+        renderFallbackQrNotice(container, url);
+      }
+    }
+
+    function renderFallbackQrNotice(container, url) {
+      container.innerHTML = `
+        <div class="w-44 h-44 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 flex flex-col items-center justify-center p-2 text-center">
+          <span class="text-2xl mb-1">🔗</span>
+          <span class="text-[11px] font-bold text-indigo-900 break-all">${escapeHtml(url)}</span>
+        </div>
+      `;
+    }
+
+    function copyGameLink() {
+      const input = document.getElementById('gameShareUrlInput');
+      const text = input ? (input.value || '').trim() : '';
+      if (!text) return;
+
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('📋 Game link copied!', 'success');
+      } catch (err) {
+        showToast('Select and copy the link from the box.', 'info');
+      }
+    }
+
+    function downloadQrPng() {
+      const container = document.getElementById('qrCodeCanvasContainer');
+      if (!container) return;
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+
+      try {
+        let dataUrl = '';
+        if (canvas && typeof canvas.toDataURL === 'function') {
+          dataUrl = canvas.toDataURL('image/png');
+        } else if (img && img.src) {
+          dataUrl = img.src;
+        }
+
+        if (!dataUrl) {
+          showToast('QR image not ready yet. Enter a valid link first.', 'warning');
+          return;
+        }
+
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = 'which-food-eat-more-qr.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('⬇️ QR code PNG downloaded for Canva!', 'success');
+      } catch (err) {
+        console.error('QR download failed:', err);
+        showToast('Could not download QR image.', 'warning');
+      }
+    }
+
+    // Explicitly expose modal & QR handlers on window for inline onclick attributes
+    window.openCanvaQrModal = openCanvaQrModal;
+    window.closeCanvaQrModal = closeCanvaQrModal;
+    window.handleModalBackdropClick = handleModalBackdropClick;
+    window.renderQrCodeForUrl = renderQrCodeForUrl;
+    window.copyGameLink = copyGameLink;
+    window.downloadQrPng = downloadQrPng;
